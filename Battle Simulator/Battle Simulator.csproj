@@ -46,8 +46,10 @@
   <ItemGroup>
     <Compile Include="Interfaces\IAbilityUser.cs" />
     <Compile Include="Models\Archer.cs" />
+    <Compile Include="Models\Assassin.cs" />
     <Compile Include="Models\Character.cs" />
     <Compile Include="Models\Knight.cs" />
+    <Compile Include="Models\Mage.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
