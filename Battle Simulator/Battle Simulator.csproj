@@ -57,12 +57,11 @@
     <Compile Include="Services\CharacterFactory.cs" />
     <Compile Include="Services\CharacterRepository.cs" />
     <Compile Include="Services\CharacterService.cs" />
+    <Compile Include="UI\GameTitle.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="UI\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

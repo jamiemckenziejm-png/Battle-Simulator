@@ -21,8 +21,21 @@ public static class CharacterService
 
     public static void SearchCharacters(List<Character> characters)
     {
-        Console.Write("\nEnter character ID or Name to search: ");
-        string query = Console.ReadLine()?.Trim();
+        if (characters == null || characters.Count == 0)
+        {
+            Console.WriteLine("No characters available to search.");
+            return;
+        }
+
+        Console.WriteLine("\n=== Search Characters ===");
+        Console.WriteLine("Available characters:");
+        foreach (Character c in characters)
+        {
+            Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type}");
+        }
+        
+        Console.WriteLine("\nEnter the name or ID of the character you want to search for:");
+        string query = Console.ReadLine();
 
         if (string.IsNullOrEmpty(query))
         {
