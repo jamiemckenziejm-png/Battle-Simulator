@@ -67,73 +67,7 @@ namespace Battle_Simulator
             }
         }
 
-        // Interface to define a contract for classes that can use special abilities in battle.
-        public interface IAbilityUser
-        {
-            string UseSpecialAbility(BattleCharacterBase target);
-        }
-
-        // Abstract base class for battle characters, implementing the IAbilityUser interface.
-        public abstract class BattleCharacterBase : IAbilityUser
-        {
-            public int Id { get; set; }
-            public string Name { get; set; }
-            public string Type { get; set; }
-            public int Health { get; set; }
-            public int AttackPower { get; set; }
-            public int Defence { get; set; }
-
-            public virtual int Attack(BattleCharacterBase target)
-            {
-                return Attack(target, 0);
-            }
-
-            public virtual int Attack(BattleCharacterBase target, int bonusDamage)
-            {
-                int damage = Math.Max(1, (AttackPower + bonusDamage) - target.Defence);
-                target.Health -= damage;
-                return damage;
-            }
-
-            public abstract string UseSpecialAbility(BattleCharacterBase target);
-        }
-
-        // Derived classes for specific character types, each implementing their own special ability.
-        public class Knight : BattleCharacterBase
-        {
-            public override string UseSpecialAbility(BattleCharacterBase target)
-            {
-                int dmg = Attack(target, 8);
-                return Name + " Used shield Bash for " + dmg + " damage. ";
-            }
-        }
-
-        public class Archer : BattleCharacterBase
-        {
-            public override string UseSpecialAbility(BattleCharacterBase target)
-            {
-                int dmg = Attack(target, 10);
-                return Name + " Used Arrow Rain for " + dmg + "damage. ";
-            }
-        }
-
-        public class Mage : BattleCharacterBase
-        {
-            public override string UseSpecialAbility(BattleCharacterBase target)
-            {
-                Health += 12;
-                return Name + " Used Heal and restored 12 health.";
-            }
-        }
-
-        public class Assassin : BattleCharacterBase
-        {
-            public override string UseSpecialAbility(BattleCharacterBase target)
-            {
-                int dmg = Attack(target, 15);
-                return Name + " Used Shadow Strike for " + dmg + " damage. ";
-            }
-        }
+      
 
         // Method to load characters from a JSON file. If the file doesn't exist or is empty, default characters are loaded and saved.
         private static List<Character> LoadCharacters()
@@ -337,16 +271,4 @@ namespace Battle_Simulator
             Console.WriteLine(Title);
         }
     }
-    [DataContract]
-    public class  Character 
-    {
-        [DataMember] public int Id { get; set; }
-        [DataMember] public string Name { get; set; }
-        [DataMember] public string Type { get; set; }
-        [DataMember] public int Health { get; set; }
-        [DataMember] public int Attack { get; set; }
-        [DataMember] public int Defence { get; set; }
-        [DataMember] public string SpAbility { get; set; }
-    }
-
 }
