@@ -11,6 +11,7 @@ A C# console-based turn-based RPG character management and battle simulator buil
 
 ## Project Structure
 text
+```
 Battle_Simulator/
 |-- Interfaces/
 │   +-- IAbilityUser.cs          # Contract for character special abilities
@@ -31,7 +32,7 @@ Battle_Simulator/
 +--  Program.cs                   # Main application entry point and menu
 
 Battle_Simulator.tests/          # MSTest unit test project
-
+```
 
 ## How to Run
 1. Open the solution (.sln) in *Visual Studio 2022*.
