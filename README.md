@@ -35,7 +35,7 @@ Battle_Simulator.tests/          # MSTest unit test project
 ```
 
 ## How to Run
-1. Open the solution (.sln) in *Visual Studio 2022*.
+1. Open the solution (.sln) in *Visual Studio 2026*.
 2. Set Battle_Simulator as the startup project and press *F5* (or Ctrl + F5) to run the console application.
 3. To run the unit tests, open *Test Explorer* (Test > Test Explorer) and click *Run All Tests*.
 
