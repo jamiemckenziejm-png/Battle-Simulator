@@ -9,6 +9,10 @@ namespace Battle_Simulator
     [KnownType(typeof(Mage))]
     [KnownType(typeof(Assassin))]
 
+    /// <summary>
+    /// Abstract base class representing a playable or enemy character.
+    /// Implements IAbilityUser to enforce special ability behaviour across all subclasses.
+    /// </summary>
     public abstract class Character : IAbilityUser
     {
         [DataMember] public int Id { get; set; }
@@ -21,8 +25,10 @@ namespace Battle_Simulator
 
         public bool IsDefending { get; set; }
 
+        /// <summary>
+        /// Performs a standard attack on the target character, factoring in bonus damage and the target's defending status.
+        /// </summary>
         public virtual int Attack(Character target) => Attack(target, 0);
-
         public virtual int Attack(Character target, int bonusDamage)
         {
             int damage = Math.Max(1, (AttackPower + bonusDamage) - target.Defence);
@@ -35,6 +41,7 @@ namespace Battle_Simulator
             return damage;
         }
 
+        // Must be overridden by subclasses to provide unique special ability implementations
         public abstract string UseSpecialAbility(Character target);
     }
 }

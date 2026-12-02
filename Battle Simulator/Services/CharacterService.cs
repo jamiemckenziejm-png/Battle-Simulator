@@ -2,10 +2,14 @@
 using System;
 using System.Collections.Generic;
 
+/// <summary>
+/// Provides character displayy, manual linear search, and manual bubble sort operations.
+/// </summary>
 public static class CharacterService
 {
     public static void ViewAllCharacters(List<Character> characters)
     {
+        // Guard against an empty or null roster before iterating
         Console.WriteLine("\n--- All Characters ---");
         if (characters == null || characters.Count == 0)
         {
@@ -37,13 +41,14 @@ public static class CharacterService
         Console.WriteLine("\nEnter the name or ID of the character you want to search for:");
         string query = Console.ReadLine();
 
+        // Prevent empty search queries from running
         if (string.IsNullOrEmpty(query))
         {
             Console.WriteLine("Search input cannot be empty.");
             return;
         }
 
-        List<Character> matches = ManualLinearSearch(characters, query);
+        List<Character> matches = ManualLinearSearch(characters, query); 
 
         if (matches.Count == 0)
         {
@@ -58,10 +63,14 @@ public static class CharacterService
             }
         }
     }
-
+    /// <summary>
+    /// Manual linear search iterating through the roster to match Name or ID
+    /// without relying on built-in LINQ search methods.
+    /// </summary>
     public static List<Character> ManualLinearSearch(List<Character> characters, string query)
     {
         List<Character> results = new List<Character>();
+        // check if the query is a valid integer so we can match by ID or name
         bool isIdSearch = int.TryParse(query, out int searchId);
 
         foreach (Character c in characters)
@@ -113,6 +122,10 @@ public static class CharacterService
         }
     }
 
+    /// <summary>
+    /// Manual bubble sort ordering characters by Health (highest to lowest)
+    /// by comparing and swapping adjacent elements.
+    /// </summary>
     public static List<Character> ManualBubbleSortByHealth(List<Character> characters)
     {
         List<Character> list = new List<Character>(characters);
@@ -122,6 +135,7 @@ public static class CharacterService
         {
             for (int j = 0; j < n - i - 1; j++)
             {
+                // swap adjacent characters if the current one has lower health (decending order)
                 if (list[j].Health < list[j + 1].Health)
                 {
                     Character temp = list[j];
@@ -134,6 +148,10 @@ public static class CharacterService
         return list;
     }
 
+    /// <summary>
+    /// Manual bubble sort ordering characters alphabetically by Name (A-Z)
+    /// using case-insensitive string comparison and adjacent swaps.
+    /// </summary>
     public static List<Character> ManualBubbleSortByName(List<Character> characters)
     {
         List<Character> list = new List<Character>(characters);
@@ -143,6 +161,7 @@ public static class CharacterService
         {
             for (int j = 0; j < n - i - 1; j++)
             {
+                //swap adjacent characters if out of alphabetical order (case-insensitive)
                 if (string.Compare(list[j].Name, list[j + 1].Name, StringComparison.OrdinalIgnoreCase) > 0)
                 {
                     Character temp = list[j];

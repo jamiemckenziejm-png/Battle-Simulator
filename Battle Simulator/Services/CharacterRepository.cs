@@ -15,6 +15,10 @@ namespace Battle_Simulator
         {
             return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "characters.json");
         }
+        /// <summary>
+        /// Loads the character roster from characters.json using DataContractJsonSerializer,
+        /// falling back to default characters if the file is missing or corrupted.
+        /// </summary>
         public static List<Character> LoadCharacters()
         {
             string filePath = GetCharacterFilePath();
@@ -42,6 +46,10 @@ namespace Battle_Simulator
             }
         }
 
+        /// <summary>
+        /// Serialises and saves the current character roster to characters.json
+        /// with exception handling for file I/O errors.
+        /// </summary>
         public static void SaveCharacters(List<Character> characters)
         {
             string filePath = GetCharacterFilePath();

@@ -7,6 +7,9 @@ using System.Threading.Tasks;
 
 namespace Battle_Simulator
 {
+    /// <summary>
+    /// Manages the turn-based combat loop, player actions, enemy AI responses, and battle logging.
+    /// </summary>
     public static class BattleEngine
     {
         public static void StartBattle(List<Character> characters)
@@ -34,6 +37,7 @@ namespace Battle_Simulator
             player.Health = player.MaxHealth; // Reset health for battle
             player.IsDefending = false; // Reset defending status
 
+            // use CharacterFactory to instantiate the enemy opponent without hardcoding subclass constructors
             Character enemy = CharacterFactory.CreateCharacter("Knight", 999, "Dark Warden", 100, 18, 8); // Example enemy
             BattleLogger.Log($"=== BATTLE STARTED: {player.Name} ({player.Type}) VS. {enemy.Name} ===");
 
@@ -64,6 +68,7 @@ namespace Battle_Simulator
                 }
                 else if (action == "3")
                 {
+                    // Polymorphic call: executes the selected subclass's unique special ability at runtime
                     string msg = player.UseSpecialAbility(enemy);
                     Console.WriteLine(msg);
                     BattleLogger.Log(msg);
@@ -85,6 +90,7 @@ namespace Battle_Simulator
                     continue; // Skip enemy turn due to invalid input
                 }
 
+                // Enemy counter attack if still alive after player's turn
                 if (enemy.Health > 0)
                 {
                     int enemyDmg = enemy.Attack(player);

@@ -6,6 +6,9 @@ namespace Battle_Simulator
     [DataContract]
     public class Mage : Character
     {
+        /// <summary>
+        /// Polymorphic override: restores health up to MaxHealth instead of dealing direct damage.
+        /// </summary>
         public override string UseSpecialAbility(Character target)
         {
             int previousHealth = Health;

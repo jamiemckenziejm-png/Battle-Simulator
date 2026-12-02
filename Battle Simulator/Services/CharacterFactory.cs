@@ -6,6 +6,10 @@ namespace battle_simulator
 {
     public static class CharacterFactory
     {
+        /// <summary>
+        /// Factory Pattern: centralises character instantiation based on type string,
+        /// decoupling object creation from BattleEngine and CharacterRepository.
+        /// </summary>
         public static Character CreateCharacter(string type, int id, string name, int health, int attack, int defence)
         {
             Character character;
@@ -24,7 +28,7 @@ namespace battle_simulator
                     character = new Assassin();
                     break;
                 default:
-                    character = new Knight(); // Default to Knight if type is unknown
+                    character = new Knight(); // Safe fallback to Knight if an unrecognised character type is supplied
                     break;
             }
             character.Id = id;
