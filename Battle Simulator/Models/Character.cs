@@ -17,7 +17,7 @@ namespace Battle_Simulator
         [DataMember] public string Type { get; set; }
         [DataMember] public int MaxHealth { get; set; }
         [DataMember] public int AttackPower { get; set; }
-        [DataMember] public int Defense { get; set; }
+        [DataMember] public int Defence { get; set; }
 
         public bool IsDefending { get; set; }
 
@@ -25,7 +25,7 @@ namespace Battle_Simulator
 
         public virtual int Attack(Character target, int bonusDamage)
         {
-            int damage = Math.Max(1, (AttackPower + bonusDamage) - target.Defense);
+            int damage = Math.Max(1, (AttackPower + bonusDamage) - target.Defence);
             if (target.IsDefending)
             {
                 damage = Math.Max(1, damage / 2);

@@ -15,7 +15,7 @@ public static class CharacterService
 
         foreach (Character c in characters)
         {
-            Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type} | HP: {c.Health}/{c.MaxHealth} | ATK: {c.AttackPower} | DEF: {c.Defense}");
+            Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type} | HP: {c.Health}/{c.MaxHealth} | ATK: {c.AttackPower} | DEF: {c.Defence}");
         }
     }
 
@@ -54,7 +54,7 @@ public static class CharacterService
             Console.WriteLine($"\n--- Search Results ({matches.Count}) ---");
             foreach (Character c in matches)
             {
-                Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type} | HP: {c.Health}/{c.MaxHealth} | ATK: {c.AttackPower} | DEF: {c.Defense}");
+                Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type} | HP: {c.Health}/{c.MaxHealth} | ATK: {c.AttackPower} | DEF: {c.Defence}");
             }
         }
     }
@@ -109,7 +109,7 @@ public static class CharacterService
 
         foreach (Character c in sorted)
         {
-            Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type} | HP: {c.Health}/{c.MaxHealth} | ATK: {c.AttackPower} | DEF: {c.Defense}");
+            Console.WriteLine($"ID: {c.Id} | Name: {c.Name} | Type: {c.Type} | HP: {c.Health}/{c.MaxHealth} | ATK: {c.AttackPower} | DEF: {c.Defence}");
         }
     }
 

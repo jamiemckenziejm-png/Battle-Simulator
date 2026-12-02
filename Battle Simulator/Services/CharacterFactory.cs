@@ -6,7 +6,7 @@ namespace battle_simulator
 {
     public static class CharacterFactory
     {
-        public static Character CreateCharacter(string type, int id, string name, int health, int attack, int defense)
+        public static Character CreateCharacter(string type, int id, string name, int health, int attack, int defence)
         {
             Character character;
             switch (type.ToLower())
@@ -33,7 +33,7 @@ namespace battle_simulator
             character.Health = health;
             character.MaxHealth = health;
             character.AttackPower = attack;
-            character.Defense = defense;
+            character.Defence = defence;
 
             return character;
         }

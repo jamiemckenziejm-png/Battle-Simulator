@@ -20,7 +20,7 @@ namespace Battle_Simulator
             Console.WriteLine("\n--- Select your Fighter ---");
             for (int i = 0; i < characters.Count; i++)
             {
-                Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].Type}) - HP: {characters[i].MaxHealth}, ATK: {characters[i].AttackPower}, DEF: {characters[i].Defense}");
+                Console.WriteLine($"{i + 1}. {characters[i].Name} ({characters[i].Type}) - HP: {characters[i].MaxHealth}, ATK: {characters[i].AttackPower}, DEF: {characters[i].Defence}");
             }
 
             Console.Write("Enter the number of your chosen fighter: ");
@@ -70,7 +70,7 @@ namespace Battle_Simulator
                 }
                 else if (action == "4")
                 {
-                    Console.WriteLine($"{player.Name} ({player.Type}) | HP: {player.Health}/{player.MaxHealth} | ATK: {player.AttackPower} | DEF: {player.Defense}");
+                    Console.WriteLine($"{player.Name} ({player.Type}) | HP: {player.Health}/{player.MaxHealth} | ATK: {player.AttackPower} | DEF: {player.Defence}");
                     continue; // Skip enemy turn to allow player to view info
                 }
                 else if (action == "5")
